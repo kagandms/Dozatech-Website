@@ -448,16 +448,9 @@
 
             <div class="bg-gray-50 p-8 sm:p-12 rounded-xl shadow-2xl border border-gray-100 scroll-reveal"
                 data-delay="2">
-                <!-- Formspree Entegrasyonu: method="POST" ve action URL'si eklendi -->
+                <!-- Formspree iletişim formu (AJAX gönderimi src/analytics.html üzerinden yönetilir; JS kapalıysa native POST çalışır) -->
                 <form id="contact-form" method="POST" action="https://formspree.io/f/mqldaqwx">
-
-                    <!-- !!! DİKKAT: Buradaki URL, Formspree'den alıp yapıştırmanız gereken kısımdır. !!! -->
-                    <!-- Şu an örnek olarak "https://formspree.io/f/mqldaqwx" kullanılmıştır. -->
-
-                    <!-- Gizli Alanlar (Formspree Özellikleri) -->
                     <input type="hidden" name="_subject" value="DOZATECH Web Sitesinden Yeni İletişim Mesajı">
-                    <!-- Eğer form gönderildikten sonra kendi teşekkürler sayfanıza yönlendirmek isterseniz aşağıdaki satırdaki yorum işaretini kaldırın: -->
-                    <!-- <input type="hidden" name="_next" value="https://babaminfirmasi.com/tesekkurler.html"> -->
                     <div class="hidden" aria-hidden="true">
                         <label for="website">Web sitesi</label>
                         <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
@@ -467,18 +460,16 @@
                         <div class="scroll-reveal" data-delay="3">
                             <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Adınız Soyadınız /
                                 Şirket Adı</label>
-                            <!-- name="Ad_Soyad" olarak değiştirildi -->
                             <input type="text" id="name" name="Ad_Soyad"
-                                autocomplete="name"
+                                autocomplete="name" enterkeyhint="next"
                                 class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150"
                                 placeholder="Adınız Soyadınız" required>
                         </div>
                         <div class="scroll-reveal" data-delay="4">
                             <label for="email" class="block text-sm font-medium text-gray-700 mb-2">E-posta
                                 Adresi</label>
-                            <!-- name="_replyto" olarak değiştirildi, böylece gelen e-postaya kolayca cevap verebilirsiniz -->
                             <input type="email" id="email" name="_replyto"
-                                autocomplete="email"
+                                autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next"
                                 class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150"
                                 placeholder="ornek@sirket.com" required>
                         </div>
@@ -486,9 +477,8 @@
 
                     <div class="mb-6 scroll-reveal" data-delay="5">
                         <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Telefon Numarası</label>
-                        <!-- name="Telefon" olarak değiştirildi -->
-                    <input type="tel" id="phone" name="Telefon"
-                            autocomplete="tel" inputmode="tel"
+                        <input type="tel" id="phone" name="Telefon"
+                            autocomplete="tel" inputmode="tel" enterkeyhint="next"
                             class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150"
                             placeholder="(5XX) XXX XX XX">
                     </div>
@@ -496,7 +486,6 @@
                     <div class="mb-8 scroll-reveal" data-delay="6">
                         <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mesajınız / İhtiyaç
                             Özeti</label>
-                        <!-- name="Mesaj" olarak değiştirildi -->
                         <textarea id="message" name="Mesaj" rows="4"
                             autocomplete="off"
                             class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150"
@@ -509,11 +498,9 @@
                         Gönder
                     </button>
 
-                    <!-- Formspree kendi sayfasına yönlendirdiği için bu mesaj kutusu artık gerekli değildir. -->
                     <div id="contact-message"
                         class="mt-4 p-4 text-center bg-teal-100 border border-teal-400 text-teal-700 rounded-lg hidden"
-                        role="alert" aria-live="polite">
-                        <!-- Form gönderimi Formspree tarafından yönetiliyor. -->
+                        role="status" aria-live="polite">
                     </div>
                 </form>
             </div>

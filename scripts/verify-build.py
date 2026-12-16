@@ -965,6 +965,41 @@ def verify_og_and_favicons() -> None:
                     fail(f'Missing default OG image tag {marker} on {PAGE_ROUTES[source_file]}.')
 
 
+def verify_contact_form() -> None:
+    source_home = (ROOT_DIR / 'index.html').read_text(encoding='utf-8')
+    stale_comments = (
+        'örnek olarak',
+        'babaminfirmasi.com',
+        'yapıştırmanız gereken',
+        'artık gerekli değildir',
+    )
+    lowered_source = source_home.casefold()
+    for phrase in stale_comments:
+        if phrase in lowered_source:
+            fail(f'Stale Formspree placeholder comment remains in index.html: {phrase}')
+
+    home_html = get_route_output('/').read_text(encoding='utf-8')
+    required_form_markers = (
+        '<form id="contact-form" method="POST" action="https://formspree.io/f/mqldaqwx">',
+        'name="_subject"',
+        'name="_gotcha"',
+        'tabindex="-1"',
+        'id="name"',
+        'id="email"',
+        'autocorrect="off"',
+        'autocapitalize="none"',
+        'spellcheck="false"',
+        'id="phone"',
+        'id="message"',
+        'id="contact-message"',
+        'aria-live="polite"',
+        'fetch(form.action',
+    )
+    for marker in required_form_markers:
+        if marker not in home_html:
+            fail(f'Contact form is missing required markup or handler: {marker}')
+
+
 def main() -> None:
     verify_route_outputs()
     verify_sitemap()
@@ -983,6 +1018,7 @@ def main() -> None:
     verify_analytics_injection()
     verify_seo_enrichment()
     verify_og_and_favicons()
+    verify_contact_form()
     verify_mobile_and_security_output()
     verify_mobile_detail_navigation()
     verify_seko_faq_alignment()

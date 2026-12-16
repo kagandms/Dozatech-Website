@@ -91,7 +91,12 @@
         form.addEventListener('submit', async (submitEvent) => {
             submitEvent.preventDefault();
             sendEvent('form_submit', { form_id: form.id });
-            if (submitButton) submitButton.disabled = true;
+            const originalLabel = submitButton ? submitButton.textContent : '';
+            form.setAttribute('aria-busy', 'true');
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = 'Gönderiliyor...';
+            }
 
             try {
                 const response = await fetch(form.action, {
@@ -102,6 +107,7 @@
                 if (!response.ok) throw new Error('Form submission failed');
 
                 if (message) {
+                    message.setAttribute('role', 'status');
                     message.textContent = 'Mesajınız alındı. En kısa sürede size dönüş yapacağız.';
                     message.className = 'mt-4 p-4 text-center bg-teal-100 border border-teal-400 text-teal-700 rounded-lg';
                 }
@@ -109,12 +115,17 @@
                 sendEvent('form_success', { form_id: form.id });
             } catch (error) {
                 if (message) {
+                    message.setAttribute('role', 'alert');
                     message.textContent = 'Mesajınız gönderilemedi. Lütfen tekrar deneyin veya WhatsApp üzerinden ulaşın.';
                     message.className = 'mt-4 p-4 text-center bg-red-100 border border-red-400 text-red-700 rounded-lg';
                 }
                 sendEvent('form_error', { form_id: form.id });
             } finally {
-                if (submitButton) submitButton.disabled = false;
+                form.removeAttribute('aria-busy');
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = originalLabel || 'Gönder';
+                }
             }
         });
     });
