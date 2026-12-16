@@ -160,25 +160,25 @@ PAGE_SOCIAL_METADATA = {
     'hizmet_pompa.html': (
         'website',
         'Dozaj Pompası Montajı, Bakımı ve Onarımı | DOZATECH',
-        'Restoran, otel, kafe ve toplu yemek işletmeleri için dozaj pompası montajı, bakımı ve onarımı. Seko, Atiker ve tekli pompalar için teklif isteyebilirsiniz.',
+        'Endüstriyel bulaşık makinesi dozaj pompası montajı, bakımı ve onarımı. Seko, Atiker ve tekli pompalar için hızlı teknik destek ve WhatsApp teklif alın.',
         'https://dozatech.com.tr/assets/images/montaj_pompa_setleri.webp',
     ),
     'rehber_dozaj_ayari.html': (
         'article',
-        'Bulaşık Makinesinde Deterjan Dozajı Nasıl Ayarlanır? | DOZATECH',
-        'Endüstriyel bulaşık makinelerinde deterjan ve parlatıcı dozajı, dozaj pompası ve sık yapılan hatalar hakkında pratik rehber.',
+        'Bulaşık Makinesi Deterjan Dozajı Nasıl Ayarlanır? | DOZATECH',
+        'Sanayi tipi bulaşık makinesinde deterjan ve parlatıcı dozaj ayarı: leke, köpük ve fazla tüketim sorunları için adım adım kontrol ve teknik destek.',
         DEFAULT_OG_IMAGE_URL,
     ),
     'rehber_peristaltik_pompa.html': (
         'article',
         'Peristaltik Dozaj Pompası Nedir, Nasıl Çalışır? | DOZATECH',
-        'Peristaltik dozaj pompasının çalışma mantığı, bulaşık makinesinde kullanımı ve bakım ihtiyacı hakkında kısa rehber.',
+        'Sanayi tipi bulaşık makinelerinde deterjan ve parlatıcı için peristaltik dozaj pompası nasıl çalışır, hortum ve bakım ne zaman gerekir? Teknik rehber.',
         DEFAULT_OG_IMAGE_URL,
     ),
     'rehber_kirec.html': (
         'article',
-        'Bulaşık Makinesinde Kireç Nasıl Önlenir? | DOZATECH',
-        'Endüstriyel bulaşık makinesinde kirecin nedenleri, belirtileri ve birikimi azaltmaya yönelik pratik adımlar.',
+        'Bulaşık Makinesi Kireç Çözücü ve Kireç Önleme | DOZATECH',
+        'Endüstriyel bulaşık makinesinde kireç sökücü nasıl kullanılır, rezistans ve fıskiyede kireç birikimi nasıl önlenir? Pratik kontrol listesi ve destek.',
         DEFAULT_OG_IMAGE_URL,
     ),
 }
@@ -247,18 +247,15 @@ PAGE_BREADCRUMBS = {
     ],
     'rehber_dozaj_ayari.html': [
         ('Ana Sayfa', '/'),
-        ('Rehber', None),
-        ('Bulaşık Makinesinde Deterjan Dozajı Nasıl Ayarlanır?', PAGE_ROUTES['rehber_dozaj_ayari.html']),
+        ('Bulaşık Makinesi Deterjan Dozajı Nasıl Ayarlanır?', PAGE_ROUTES['rehber_dozaj_ayari.html']),
     ],
     'rehber_peristaltik_pompa.html': [
         ('Ana Sayfa', '/'),
-        ('Rehber', None),
         ('Peristaltik Dozaj Pompası Nedir, Nasıl Çalışır?', PAGE_ROUTES['rehber_peristaltik_pompa.html']),
     ],
     'rehber_kirec.html': [
         ('Ana Sayfa', '/'),
-        ('Rehber', None),
-        ('Bulaşık Makinesinde Kireç Nasıl Önlenir?', PAGE_ROUTES['rehber_kirec.html']),
+        ('Bulaşık Makinesi Kireç Çözücü ve Kireç Önleme', PAGE_ROUTES['rehber_kirec.html']),
     ],
 }
 

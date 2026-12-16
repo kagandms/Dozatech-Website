@@ -644,21 +644,10 @@ def verify_efor_product_copy() -> None:
         if phrase not in visible_text:
             fail(f'Chemicals page is missing the delivery or minimum order copy: {phrase}.')
 
-    product_names = []
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', category, flags=re.DOTALL):
         schema = json.loads(block)
-        if schema.get('@type') != 'Product':
-            continue
-        product_names.append(schema.get('name', ''))
-        if schema.get('brand', {}).get('name') != 'Efor':
-            fail('Efor Product structured data must name the brand Efor.')
-        if schema.get('size') != '20 L':
-            fail('Efor Product structured data must state the 20 L size.')
-        for key in ('offers', 'aggregateRating', 'review', 'price'):
-            if key in schema:
-                fail(f'Efor Product structured data must not include {key}.')
-    if not any('Efor EF340' in name for name in product_names) or not any('Efor EF341' in name for name in product_names):
-        fail('Product structured data is missing the Efor EF340 or EF341 product.')
+        if schema.get('@type') == 'Product':
+            fail('Chemicals page must not emit incomplete Product structured data without offers or reviews.')
 
     wa_hrefs = re.findall(r'<a\b[^>]*href="([^"]*wa\.me/[^"]*)"', category)
     prepared_messages = [
@@ -1039,6 +1028,33 @@ def verify_mobile_cta_bar() -> None:
         fail('Mobile bar buttons do not meet the 44px touch target.')
 
 
+def verify_gsc_rich_schema_validity() -> None:
+    def walk_nodes(obj):
+        if isinstance(obj, dict):
+            yield obj
+            for val in obj.values():
+                yield from walk_nodes(val)
+        elif isinstance(obj, list):
+            for item in obj:
+                yield from walk_nodes(item)
+
+    for public_path in PAGE_ROUTES.values():
+        html = get_route_output(public_path).read_text(encoding='utf-8')
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, flags=re.DOTALL):
+            data = json.loads(block)
+            for node in walk_nodes(data):
+                node_type = node.get('@type')
+                if node_type == 'Product' and not any(k in node for k in ('offers', 'review', 'aggregateRating')):
+                    fail(f'Incomplete Product JSON-LD (triggers GSC invalid Product snippet) on {public_path}: {node.get("name")}')
+                if node_type == 'BreadcrumbList':
+                    elements = node.get('itemListElement', [])
+                    for idx, elem in enumerate(elements):
+                        is_last = idx == len(elements) - 1
+                        item_url = elem.get('item')
+                        if not is_last and (not isinstance(item_url, str) or not item_url.startswith('https://')):
+                            fail(f'BreadcrumbList non-final item missing canonical URL on {public_path}: {elem}')
+
+
 def main() -> None:
     verify_route_outputs()
     verify_sitemap()
@@ -1070,6 +1086,7 @@ def main() -> None:
     verify_catalog_and_dishwasher_pages()
     verify_vercel_headers()
     verify_mobile_cta_bar()
+    verify_gsc_rich_schema_validity()
     print('Build verification passed: routes, sitemap, redirects, and output assets are valid.')
 
 
