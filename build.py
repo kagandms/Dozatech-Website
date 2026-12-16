@@ -17,6 +17,20 @@ DIST_DIR = 'dist'
 SRC_CSS = 'src/css/input.css'
 ASSETS_DIR = 'assets'
 BASE_URL = 'https://dozatech.com.tr'
+DEFAULT_OG_IMAGE_URL = f'{BASE_URL}/assets/images/og-dozatech.png'
+DEFAULT_OG_IMAGE_ALT = 'DOZATECH - Endüstriyel Bulaşık Makinesi Kimyasalları ve Dozaj Pompaları'
+LEGACY_ICON_LINK_PATTERN = re.compile(
+    r'\s*<link\b[^>]*rel="(?:shortcut\s+)?icon"[^>]*href="/assets/images/dozatech_logo\.webp"[^>]*>',
+    flags=re.IGNORECASE,
+)
+FAVICON_HEAD_MARKUP = (
+    '<link rel="icon" href="/favicon.ico" sizes="any">'
+    '<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">'
+    '<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">'
+    '<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">'
+    '<link rel="manifest" href="/assets/icons/site.webmanifest">'
+    '<meta name="theme-color" content="#002B49">'
+)
 TAILWIND_VERSION = 'v3.4.17'
 NODE_TAILWIND_CLI = os.path.join('node_modules', '.bin', 'tailwindcss')
 NON_ROUTE_HTML_FILES = {'404.html'}
@@ -69,13 +83,13 @@ PAGE_SOCIAL_METADATA = {
         'website',
         'Endüstriyel Temizlik Kimyasalı ve Dozaj Pompası | DOZATECH',
         'Restoran, otel ve kafeler için deterjan, parlatıcı, yağ sökücü ve kireç sökücü tedariki; dozaj pompası satışı, montajı, bakımı ve onarımı. Teklif alın.',
-        'https://dozatech.com.tr/assets/images/dozatech_logo.webp',
+        DEFAULT_OG_IMAGE_URL,
     ),
     'urunler.html': (
         'website',
         'Endüstriyel Kimyasal ve Dozaj Pompası Ürünleri | DOZATECH',
         'Restoran, otel ve kafeler için endüstriyel deterjan, parlatıcı, yağ sökücü ve kireç sökücü tedariki; dozaj pompası satışı ve montajı.',
-        'https://dozatech.com.tr/assets/images/dozatech_logo.webp',
+        DEFAULT_OG_IMAGE_URL,
     ),
     'urunler_bulasikmakineleri.html': (
         'website',
@@ -87,7 +101,7 @@ PAGE_SOCIAL_METADATA = {
         'website',
         'Bulaşık Makinesi Kimyasalları: Efor EF340, EF341 | DOZATECH',
         'Endüstriyel bulaşık makinesi deterjanı Efor EF340 ve parlatıcı Efor EF341 (20 L). Sipariş için WhatsApp\'tan yazın.',
-        'https://dozatech.com.tr/assets/images/dozatech_logo.webp',
+        DEFAULT_OG_IMAGE_URL,
     ),
     'urunler_pompa.html': (
         'website',
@@ -141,7 +155,7 @@ PAGE_SOCIAL_METADATA = {
         'product',
         'Endüstriyel Yağ Sökücü | Profesyonel Mutfak | DOZATECH',
         'Restoran ve otel mutfakları için endüstriyel yağ sökücü: yağlı yüzey ve ekipmanların temizliğine yardımcı olur. WhatsApp\'tan teklif alın.',
-        'https://dozatech.com.tr/assets/images/dozatech_logo.webp',
+        DEFAULT_OG_IMAGE_URL,
     ),
     'hizmet_pompa.html': (
         'website',
@@ -153,19 +167,19 @@ PAGE_SOCIAL_METADATA = {
         'article',
         'Bulaşık Makinesinde Deterjan Dozajı Nasıl Ayarlanır? | DOZATECH',
         'Endüstriyel bulaşık makinelerinde deterjan ve parlatıcı dozajı, dozaj pompası ve sık yapılan hatalar hakkında pratik rehber.',
-        'https://dozatech.com.tr/assets/images/dozatech_logo.webp',
+        DEFAULT_OG_IMAGE_URL,
     ),
     'rehber_peristaltik_pompa.html': (
         'article',
         'Peristaltik Dozaj Pompası Nedir, Nasıl Çalışır? | DOZATECH',
         'Peristaltik dozaj pompasının çalışma mantığı, bulaşık makinesinde kullanımı ve bakım ihtiyacı hakkında kısa rehber.',
-        'https://dozatech.com.tr/assets/images/dozatech_logo.webp',
+        DEFAULT_OG_IMAGE_URL,
     ),
     'rehber_kirec.html': (
         'article',
         'Bulaşık Makinesinde Kireç Nasıl Önlenir? | DOZATECH',
         'Endüstriyel bulaşık makinesinde kirecin nedenleri, belirtileri ve birikimi azaltmaya yönelik pratik adımlar.',
-        'https://dozatech.com.tr/assets/images/dozatech_logo.webp',
+        DEFAULT_OG_IMAGE_URL,
     ),
 }
 PAGE_BREADCRUMBS = {
@@ -364,7 +378,7 @@ def inject_social_metadata(content, filename):
 
     og_type, title, description, image = metadata
     page_url = f'{BASE_URL}{PAGE_ROUTES[filename]}'
-    tag_definitions = (
+    tag_definitions = [
         ('property="og:type"', f'<meta property="og:type" content="{og_type}">'),
         ('property="og:url"', f'<meta property="og:url" content="{page_url}">'),
         ('property="og:title"', f'<meta property="og:title" content="{title}">'),
@@ -374,11 +388,25 @@ def inject_social_metadata(content, filename):
         ('name="twitter:title"', f'<meta name="twitter:title" content="{title}">'),
         ('name="twitter:description"', f'<meta name="twitter:description" content="{description}">'),
         ('name="twitter:image"', f'<meta name="twitter:image" content="{image}">'),
-    )
+    ]
+    if image == DEFAULT_OG_IMAGE_URL:
+        tag_definitions.extend([
+            ('property="og:image:type"', '<meta property="og:image:type" content="image/png">'),
+            ('property="og:image:width"', '<meta property="og:image:width" content="1200">'),
+            ('property="og:image:height"', '<meta property="og:image:height" content="630">'),
+            ('property="og:image:alt"', f'<meta property="og:image:alt" content="{DEFAULT_OG_IMAGE_ALT}">'),
+        ])
     missing_tags = [tag for marker, tag in tag_definitions if marker not in content]
     if not missing_tags:
         return content
     return content.replace('</head>', ''.join(missing_tags) + '</head>', 1)
+
+
+def inject_favicon_links(content):
+    content = LEGACY_ICON_LINK_PATTERN.sub('', content)
+    if 'href="/favicon.ico"' in content or '</head>' not in content:
+        return content
+    return content.replace('</head>', FAVICON_HEAD_MARKUP + '</head>', 1)
 
 
 def inject_breadcrumb_schema(content, filename):
@@ -578,6 +606,7 @@ def process_html():
         # Nested clean URLs must resolve assets and CSS from the site root.
         content = content.replace('dist/css/style.css', f'/css/style.css?v={css_version}')
         content = LEGACY_ANALYTICS_PATTERN.sub('', content)
+        content = inject_favicon_links(content)
         content = inject_social_metadata(content, filename)
         content = inject_breadcrumb_schema(content, filename)
         content = normalize_mobile_navigation(content, filename)
@@ -662,6 +691,9 @@ def copy_assets():
     print_step("Copying Assets...")
     if os.path.exists(ASSETS_DIR):
         shutil.copytree(ASSETS_DIR, os.path.join(DIST_DIR, 'assets'), dirs_exist_ok=True)
+    root_favicon = os.path.join(ASSETS_DIR, 'icons', 'favicon.ico')
+    if os.path.isfile(root_favicon):
+        shutil.copyfile(root_favicon, os.path.join(DIST_DIR, 'favicon.ico'))
 
 def main():
     print_step("Starting Build Process...")

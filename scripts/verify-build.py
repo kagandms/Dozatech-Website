@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -14,6 +15,7 @@ sys.path.insert(0, str(ROOT_DIR))
 
 from build import (  # noqa: E402
     BASE_URL,
+    DEFAULT_OG_IMAGE_URL,
     PAGE_BREADCRUMBS,
     PAGE_PRIORITIES,
     PAGE_ROUTES,
@@ -884,6 +886,120 @@ def verify_catalog_and_dishwasher_pages() -> None:
         fail('Dishwasher page must state that machine repair/maintenance is not offered and pump installation is separate.')
 
 
+def read_png_dimensions(path: Path) -> tuple[int, int]:
+    data = path.read_bytes()
+    if len(data) < 24 or data[:8] != b'\x89PNG\r\n\x1a\n':
+        fail(f'File is not a valid PNG: {path.relative_to(ROOT_DIR)}')
+    return struct.unpack('>II', data[16:24])
+
+
+def verify_og_and_favicons() -> None:
+    og_path = DIST_DIR / 'assets' / 'images' / 'og-dozatech.png'
+    assert_exists(og_path)
+    if read_png_dimensions(og_path) != (1200, 630):
+        fail(f'OG image must be 1200x630, found {read_png_dimensions(og_path)}.')
+
+    root_ico = DIST_DIR / 'favicon.ico'
+    icons_dir = DIST_DIR / 'assets' / 'icons'
+    assert_exists(root_ico)
+    assert_exists(icons_dir / 'favicon.ico')
+    if root_ico.read_bytes()[:4] != b'\x00\x00\x01\x00':
+        fail('dist/favicon.ico does not have a valid ICO header.')
+
+    expected_png_icons = {
+        'favicon-16x16.png': (16, 16),
+        'favicon-32x32.png': (32, 32),
+        'apple-touch-icon.png': (180, 180),
+        'android-chrome-192x192.png': (192, 192),
+        'android-chrome-512x512.png': (512, 512),
+    }
+    for filename, expected_size in expected_png_icons.items():
+        icon_path = icons_dir / filename
+        assert_exists(icon_path)
+        actual_size = read_png_dimensions(icon_path)
+        if actual_size != expected_size:
+            fail(f'{filename} must be {expected_size}, found {actual_size}.')
+
+    manifest_path = icons_dir / 'site.webmanifest'
+    assert_exists(manifest_path)
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    manifest_icons = manifest.get('icons', [])
+    if len(manifest_icons) < 2:
+        fail('site.webmanifest must declare 192x192 and 512x512 icons.')
+    for icon in manifest_icons:
+        src = icon.get('src', '').lstrip('/')
+        assert_exists(DIST_DIR / src)
+
+    required_icon_markers = (
+        '<link rel="icon" href="/favicon.ico" sizes="any">',
+        'href="/assets/icons/favicon-32x32.png"',
+        'href="/assets/icons/favicon-16x16.png"',
+        'href="/assets/icons/apple-touch-icon.png"',
+        'href="/assets/icons/site.webmanifest"',
+        '<meta name="theme-color" content="#002B49">',
+    )
+    all_outputs = [get_route_output(path) for path in PAGE_ROUTES.values()] + [DIST_DIR / '404.html']
+    for output_path in all_outputs:
+        html = output_path.read_text(encoding='utf-8')
+        rel = output_path.relative_to(DIST_DIR)
+        for marker in required_icon_markers:
+            if marker not in html:
+                fail(f'Missing favicon marker {marker} in {rel}.')
+        if 'rel="icon" type="image/webp" href="/assets/images/dozatech_logo.webp"' in html:
+            fail(f'Legacy logo webp favicon remains in {rel}.')
+
+    for source_file, metadata in PAGE_SOCIAL_METADATA.items():
+        html = get_route_output(PAGE_ROUTES[source_file]).read_text(encoding='utf-8')
+        if 'property="og:image" content="https://dozatech.com.tr/assets/images/dozatech_logo.webp"' in html:
+            fail(f'Logo fallback remains in og:image on {PAGE_ROUTES[source_file]}.')
+        if 'name="twitter:image" content="https://dozatech.com.tr/assets/images/dozatech_logo.webp"' in html:
+            fail(f'Logo fallback remains in twitter:image on {PAGE_ROUTES[source_file]}.')
+        if metadata[3] == DEFAULT_OG_IMAGE_URL:
+            for marker in (
+                f'<meta property="og:image" content="{DEFAULT_OG_IMAGE_URL}">',
+                '<meta property="og:image:width" content="1200">',
+                '<meta property="og:image:height" content="630">',
+                f'<meta name="twitter:image" content="{DEFAULT_OG_IMAGE_URL}">',
+            ):
+                if marker not in html:
+                    fail(f'Missing default OG image tag {marker} on {PAGE_ROUTES[source_file]}.')
+
+
+def verify_contact_form() -> None:
+    source_home = (ROOT_DIR / 'index.html').read_text(encoding='utf-8')
+    stale_comments = (
+        'örnek olarak',
+        'babaminfirmasi.com',
+        'yapıştırmanız gereken',
+        'artık gerekli değildir',
+    )
+    lowered_source = source_home.casefold()
+    for phrase in stale_comments:
+        if phrase in lowered_source:
+            fail(f'Stale Formspree placeholder comment remains in index.html: {phrase}')
+
+    home_html = get_route_output('/').read_text(encoding='utf-8')
+    required_form_markers = (
+        '<form id="contact-form" method="POST" action="https://formspree.io/f/mqldaqwx">',
+        'name="_subject"',
+        'name="_gotcha"',
+        'tabindex="-1"',
+        'id="name"',
+        'id="email"',
+        'autocorrect="off"',
+        'autocapitalize="none"',
+        'spellcheck="false"',
+        'id="phone"',
+        'id="message"',
+        'id="contact-message"',
+        'aria-live="polite"',
+        'fetch(form.action',
+    )
+    for marker in required_form_markers:
+        if marker not in home_html:
+            fail(f'Contact form is missing required markup or handler: {marker}')
+
+
 def main() -> None:
     verify_route_outputs()
     verify_sitemap()
@@ -901,6 +1017,8 @@ def main() -> None:
     verify_vercel_build_config()
     verify_analytics_injection()
     verify_seo_enrichment()
+    verify_og_and_favicons()
+    verify_contact_form()
     verify_mobile_and_security_output()
     verify_mobile_detail_navigation()
     verify_seko_faq_alignment()
