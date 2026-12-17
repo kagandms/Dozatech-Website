@@ -709,6 +709,10 @@ def copy_assets():
     print_step("Copying Assets...")
     if os.path.exists(ASSETS_DIR):
         shutil.copytree(ASSETS_DIR, os.path.join(DIST_DIR, 'assets'), dirs_exist_ok=True)
+    for name in ('_headers', '_redirects'):
+        src = os.path.join('cloudflare', name)
+        if os.path.isfile(src):
+            shutil.copyfile(src, os.path.join(DIST_DIR, name))
     root_favicon = os.path.join(ASSETS_DIR, 'icons', 'favicon.ico')
     if os.path.isfile(root_favicon):
         shutil.copyfile(root_favicon, os.path.join(DIST_DIR, 'favicon.ico'))
