@@ -969,7 +969,7 @@ def verify_contact_form() -> None:
 
     home_html = get_route_output('/').read_text(encoding='utf-8')
     required_form_markers = (
-        '<form id="contact-form" method="POST" action="https://formspree.io/f/mqldaqwx">',
+        '<form id="contact-form" method="POST" action="https://formspree.io/f/xpprledl">',
         'name="_subject"',
         'name="_gotcha"',
         'tabindex="-1"',
