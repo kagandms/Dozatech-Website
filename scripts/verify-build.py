@@ -275,7 +275,7 @@ def verify_chemical_category_cards() -> None:
 
 def verify_homepage_heading_and_share_metadata() -> None:
     homepage = get_route_output('/').read_text(encoding='utf-8')
-    if '<h1' not in homepage or 'Endüstriyel Temizlik Kimyasalları ve Dozaj Çözümleri' not in homepage:
+    if '<h1' not in homepage or 'Endüstriyel Temizlik Kimyasalları ve Dozaj Sistemleri' not in homepage:
         fail('Homepage H1 does not describe the confirmed chemical and dosing offer.')
     if 'İstanbul için' in homepage or 'İstanbul’daki restoran' in homepage or "İstanbul'daki restoran" in homepage:
         fail('Homepage metadata or hero copy still restricts the offer to Istanbul.')
