@@ -20,7 +20,7 @@
     <meta name="author" content="DOZATECH">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://dozatech.com.tr/">
-    <link rel="preload" as="image" href="/assets/images/montaj1.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/images/acilis_dualdose.webp" fetchpriority="high">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
@@ -248,28 +248,61 @@
         </div>
     </header>
 
-    <!-- 1. Ana Sayfa (Hero Section with Slideshow) -->
-    <section id="home" class="hero-slideshow text-white py-24 sm:py-32 min-h-[600px] flex items-center">
-        <!-- Arka Plan Slaytları -->
-        <img src="/assets/images/montaj1.webp" alt="Seko dozaj pompası montajı ve endüstriyel temizlik" class="hero-slide hero-slide-1 active" fetchpriority="high" width="1200" height="1600">
-        <img src="/assets/images/montaj2.webp" alt="Atiker parlatıcı dozaj pompası uygulamaları" class="hero-slide hero-slide-2" width="1200" height="1600">
-        <!-- Overlay -->
-        <div class="hero-overlay"></div>
-        <!-- İçerik -->
-        <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 scroll-reveal drop-shadow-lg"
-                data-delay="1">
-                Endüstriyel Temizlik Kimyasalları ve Dozaj Çözümleri
-            </h1>
-            <p class="text-xl sm:text-2xl font-light mb-10 max-w-4xl mx-auto scroll-reveal drop-shadow-md"
-                data-delay="2">
-                Restoran, otel ve kafeler için deterjan, parlatıcı, yağ sökücü ve kireç sökücü tedariki; dozaj pompası satışı ve montajı.
-            </p>
-            <a href="/urunler"
-                class="inline-block bg-teal-500 hover:bg-teal-600 text-white text-lg font-semibold px-8 py-4 rounded-full transition duration-300 transform hover:scale-105 shadow-xl scroll-reveal"
-                data-delay="3">
-                Ürünlerimizi Keşfedin
-            </a>
+    <!-- 1. Ana Sayfa (Açılış: pompa vitrini) -->
+    <section id="home" class="hero-showcase">
+        <svg class="hero-wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path fill="#bae6fd" fill-opacity="0.55" d="M0 150C220 40 420 60 700 160s520 120 740 0v160H0z"/>
+            <path fill="#7dd3fc" fill-opacity="0.35" d="M0 210c260-90 480-60 760 20s480 60 680-50v140H0z"/>
+        </svg>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5 text-center lg:text-left">
+                <p class="text-sky-800 font-semibold mb-4">Kalite, tecrübe, çözüm</p>
+                <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight primary-text mb-5">
+                    Endüstriyel Temizlik Kimyasalları ve Dozaj Sistemleri
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-700 mb-8">
+                    Restoran, otel ve kafeler için deterjan, parlatıcı, yağ sökücü ve kireç sökücü tedariki; dozaj pompası satışı ve montajı.
+                </p>
+                <a href="/urunler"
+                    class="inline-block primary-color hover:bg-teal-600 text-white text-lg font-semibold px-8 py-4 rounded-full transition duration-300 shadow-lg">
+                    Ürünlerimizi Keşfedin
+                </a>
+            </div>
+            <div class="lg:col-span-7">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <a href="/urunler/dozaj-pompalari" class="hero-pump-card">
+                        <span class="hero-pump-label"><span class="hero-pump-number" aria-hidden="true">1</span>AquaDose</span>
+                        <img src="/assets/images/acilis_aquadose.webp" alt="AquaDose deterjan ve parlatıcı dozaj pompası çifti" class="hero-pump-image" width="400" height="400">
+                    </a>
+                    <a href="/urunler/dozaj-pompalari" class="hero-pump-card">
+                        <span class="hero-pump-label"><span class="hero-pump-number" aria-hidden="true">2</span>Seko</span>
+                        <img src="/assets/images/acilis_seko_mavi.webp" alt="Mavi gövdeli Seko dozaj pompası çifti" class="hero-pump-image" width="400" height="400">
+                    </a>
+                    <a href="/urunler/dozaj-pompalari" class="hero-pump-card">
+                        <span class="hero-pump-label"><span class="hero-pump-number" aria-hidden="true">3</span>Seko</span>
+                        <img src="/assets/images/acilis_seko_beyaz.webp" alt="Beyaz gövdeli Seko dozaj pompası çifti" class="hero-pump-image" width="235" height="235">
+                    </a>
+                    <a href="/urunler/dozaj-pompalari#tekli-pompalar" class="hero-pump-card">
+                        <span class="hero-pump-label"><span class="hero-pump-number" aria-hidden="true">4</span>Nest</span>
+                        <img src="/assets/images/acilis_nest.webp" alt="Kırmızı parlatıcı ve mavi deterjan Nest dozaj pompası çifti" class="hero-pump-image" width="400" height="400">
+                    </a>
+                </div>
+                <div class="hero-dualdose">
+                    <a href="/urunler/dozaj-pompalari#dualdose-pompa" class="hero-dualdose-link">
+                        <span class="hero-pump-label"><span class="hero-pump-number" aria-hidden="true">5</span>Dualdose</span>
+                        <img src="/assets/images/acilis_dualdose.webp" alt="DozaTech Dualdose çift kafalı deterjan ve parlatıcı dozaj pompası" class="hero-dualdose-image" fetchpriority="high" width="900" height="900">
+                    </a>
+                    <div class="hero-dualdose-text">
+                        <p class="text-xl font-bold primary-text mb-4">Doğru dozaj, güvenli çözümler</p>
+                        <ul class="hero-checks">
+                            <li>Güvenilir</li>
+                            <li>Uzun Ömürlü</li>
+                            <li>Kolay Kullanım</li>
+                            <li>Endüstriyel Çözümler</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -602,13 +635,6 @@
                     revealElements.forEach(element => {
                         observer.observe(element);
                     });
-
-                    // Immediately animate hero elements that are already visible
-                    const heroSection = document.getElementById('home');
-                    if (heroSection) {
-                        const heroReveals = heroSection.querySelectorAll('.scroll-reveal');
-                        heroReveals.forEach(el => animateRevealElement(el));
-                    }
                 } else {
                     revealElements.forEach(element => {
                         element.classList.add('animate-in');
@@ -619,24 +645,7 @@
 
                 bindSectionReplayLinks();
 
-                // 4. Hero Slideshow
-                const slides = document.querySelectorAll('.hero-slide');
-                if (slides && slides.length > 0) {
-                    let currentSlide = 0;
-                    function nextSlide() {
-                        if (!slides[currentSlide]) return;
-                        slides[currentSlide].classList.remove('active');
-                        currentSlide = (currentSlide + 1) % slides.length;
-                        if (slides[currentSlide]) {
-                            slides[currentSlide].classList.add('active');
-                        }
-                    }
-                    setInterval(nextSlide, 3500);
-                    // Ensure first slide is visible
-                    slides[0].classList.add('active');
-                }
-
-                // 5. Navigation Scroll Spy
+                // 4. Navigation Scroll Spy
                 const navLinks = document.querySelectorAll('nav a[data-nav-section]');
                 if (navLinks && navLinks.length > 0) {
                     const spySections = ['home', 'cozumler', 'hakkimizda'];
