@@ -10,7 +10,7 @@
 - **Birinci ticari öncelik:** Restoran, otel ve kafelere düzenli kimyasal tedariki; İstanbul ana pazardır, çevre iller ve şehir dışındaki toplu işler kapsamına göre değerlendirilir.
 - **İkinci ticari öncelik:** Dozaj pompası satışı ve montajı.
 - **Diğer faaliyetler:** Dozaj pompası bakım/onarımı ve endüstriyel bulaşık makinesi satışı. Bulaşık makinesi tamiri/onarımı sunulmaz.
-- **Doğrulanmış pompa kapsamı:** Seko, Atiker, tekli ve çift peristaltik pompalar için bakım ve onarım yapılıyor.
+- **Doğrulanmış pompa kapsamı:** Seko, Ataker, tekli ve çift peristaltik pompalar için bakım ve onarım yapılıyor.
 - **Ana ticari hedef:** Kimyasal tedariki için nitelikli tekrar sipariş ilişkileri kurmak; pompa satışı ve montajını ikinci öncelik olarak büyütmek.
 - **Teyitli kimyasal grupları:** Endüstriyel bulaşık makinesi deterjanı, parlatıcı, yağ sökücü ve kireç sökücü. Deterjan Efor EF340, parlatıcı Efor EF341; ikisi de 20 L ambalajda. Yağ sökücü ve kireç sökücü marka ve ambalaj bilgisi teyit edilmedi.
 - **Fiyat politikası:** Ürün fiyatları sitede yayımlanmaz; fiyat ve tedarik koşulları teklif görüşmesinde paylaşılır.
@@ -171,7 +171,7 @@ Kabul kriteri: Hangi sayfanın gösterim aldığı, hangi sorguda CTR kaybettiğ
 - deterjan dozaj pompası
 - parlatıcı dozaj pompası
 - Seko PR4 deterjan pompası
-- Atiker APM 0300 pompa
+- Ataker APM 0300 pompa
 - restoran bulaşık yıkama sistemi
 - otel mutfağı hijyen çözümleri
 - toplu yemek dozaj sistemi
@@ -181,7 +181,7 @@ Kabul kriteri: Hangi sayfanın gösterim aldığı, hangi sorguda CTR kaybettiğ
 
 - Ana sayfa: `Endüstriyel Temizlik Kimyasalları ve Dozaj Çözümleri | DOZATECH`
 - Kimyasal kategorisi: `Endüstriyel Bulaşık Makinesi Kimyasalları | DOZATECH`
-- Dozaj kategorisi: `Bulaşık Makinesi Dozaj Pompaları | Seko ve Atiker Modelleri | DOZATECH`
+- Dozaj kategorisi: `Bulaşık Makinesi Dozaj Pompaları | Seko ve Ataker Modelleri | DOZATECH`
 - Restoran çözümü: `Restoranlar İçin Bulaşık Yıkama ve Dozaj Sistemi | DOZATECH`
 - Seko ürün sayfası: `Seko PR4 Deterjan Pompası: Teknik Özellikler ve Teklif | DOZATECH`
 
@@ -228,7 +228,7 @@ Amaç, markasız gösterimi ve güven sinyallerini sürdürülebilir biçimde ar
 
 1. Bulaşık Makinesi İçin Dozaj Pompası Nasıl Seçilir?
 2. Deterjan ve Parlatıcı Dozajı Nasıl Ayarlanır?
-3. Seko PR4 ile Atiker APM 0300 Karşılaştırması
+3. Seko PR4 ile Ataker APM 0300 Karşılaştırması
 4. Restoranlar İçin Bulaşık Yıkama Sistemi Seçim Rehberi
 5. Otel Mutfağında Kimyasal ve Dozaj Sistemi Planlama
 6. Endüstriyel Bulaşık Makinesinde Kireç Oluşumu Nasıl Azaltılır?

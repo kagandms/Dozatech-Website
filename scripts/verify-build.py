@@ -99,6 +99,24 @@ def verify_vercel_routes() -> None:
             fail(f'Missing permanent trailing-slash redirect for {public_path}.')
 
 
+def verify_ataker_brand_and_redirect() -> None:
+    """The pump brand is Ataker; the old misspelled product URL must keep redirecting."""
+    old_path = '/urunler/atiker-apm-0300-deterjan-parlatici-pompasi'
+    new_path = '/urunler/ataker-apm-0300-deterjan-parlatici-pompasi'
+    rules = (ROOT_DIR / 'cloudflare' / '_redirects').read_text(encoding='utf-8').splitlines()
+    configuration = json.loads((ROOT_DIR / 'vercel.json').read_text(encoding='utf-8'))
+    vercel_rules = {rule['source']: rule for rule in configuration.get('redirects', [])}
+    for source in (old_path, f'{old_path}/'):
+        if f'{source} {new_path} 301' not in rules:
+            fail(f'Missing Cloudflare redirect from {source}.')
+        if vercel_rules.get(source, {}).get('destination') != new_path:
+            fail(f'Missing Vercel redirect from {source}.')
+    for public_path in PAGE_ROUTES.values():
+        html = get_route_output(public_path).read_text(encoding='utf-8')
+        if 'Atiker' in html or old_path in html:
+            fail(f'Misspelled pump brand or old product URL remains on {public_path}.')
+
+
 def verify_canonical_host_redirect() -> None:
     configuration = json.loads((ROOT_DIR / 'vercel.json').read_text(encoding='utf-8'))
     expected_source = '/:path*'
@@ -507,7 +525,7 @@ def verify_service_page_content() -> None:
     internal_links = (
         '/urunler/dozaj-pompalari',
         '/urunler/seko-pr4-deterjan-pompasi',
-        '/urunler/atiker-apm-0300-deterjan-parlatici-pompasi',
+        '/urunler/ataker-apm-0300-deterjan-parlatici-pompasi',
         '/urunler/kimyasallar',
     )
     for link in internal_links:
@@ -1060,6 +1078,7 @@ def main() -> None:
     verify_sitemap()
     verify_vercel_routes()
     verify_canonical_host_redirect()
+    verify_ataker_brand_and_redirect()
     verify_generated_html()
     verify_business_service_copy()
     verify_homepage_commercial_priority()

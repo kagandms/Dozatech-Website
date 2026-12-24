@@ -51,7 +51,7 @@ PAGE_ROUTES = {
     'cozumler_oteller.html': '/cozumler/oteller-icin-endustriyel-hijyen-cozumleri',
     'cozumler_toplu_yemek.html': '/cozumler/toplu-yemek-isletmeleri-icin-dozaj-sistemleri',
     'urun_seko_pr4.html': '/urunler/seko-pr4-deterjan-pompasi',
-    'urun_atiker_apm_0300.html': '/urunler/atiker-apm-0300-deterjan-parlatici-pompasi',
+    'urun_atiker_apm_0300.html': '/urunler/ataker-apm-0300-deterjan-parlatici-pompasi',
     'urun_kirec_sokucu.html': '/urunler/endustriyel-kirec-sokucu',
     'urun_yag_sokucu.html': '/urunler/endustriyel-yag-sokucu',
     'hizmet_pompa.html': '/hizmetler/dozaj-pompasi-montaj-bakim-onarim',
@@ -105,8 +105,8 @@ PAGE_SOCIAL_METADATA = {
     ),
     'urunler_pompa.html': (
         'website',
-        'Dozaj Pompası: Bulaşık Makinesi İçin Seko, Atiker | DOZATECH',
-        'Bulaşık makinesi için dozaj pompası modelleri: Seko PR4, Atiker APM 0300 ve tekli pompalar. Dozaj pompası satışı, montajı, bakımı ve onarımı yapılıyor.',
+        'Dozaj Pompası: Bulaşık Makinesi İçin Seko, Ataker | DOZATECH',
+        'Bulaşık makinesi için dozaj pompası modelleri: Seko PR4, Ataker APM 0300 ve tekli pompalar. Dozaj pompası satışı, montajı, bakımı ve onarımı yapılıyor.',
         'https://dozatech.com.tr/assets/images/prof_dualdose.webp',
     ),
     'cozumler.html': (
@@ -141,8 +141,8 @@ PAGE_SOCIAL_METADATA = {
     ),
     'urun_atiker_apm_0300.html': (
         'product',
-        'Atiker APM 0300 Deterjan ve Parlatıcı Pompası | DOZATECH',
-        'Atiker APM 0300 devir ayarlı deterjan ve parlatıcı pompası; tek su beslemeli makineler için peristaltik dozaj çözümü.',
+        'Ataker APM 0300 Deterjan ve Parlatıcı Pompası | DOZATECH',
+        'Ataker APM 0300 devir ayarlı deterjan ve parlatıcı pompası; tek su beslemeli makineler için peristaltik dozaj çözümü.',
         'https://dozatech.com.tr/assets/images/pompa_atiker.webp',
     ),
     'urun_kirec_sokucu.html': (
@@ -160,7 +160,7 @@ PAGE_SOCIAL_METADATA = {
     'hizmet_pompa.html': (
         'website',
         'Dozaj Pompası Montajı, Bakımı ve Onarımı | DOZATECH',
-        'Endüstriyel bulaşık makinesi dozaj pompası montajı, bakımı ve onarımı. Seko, Atiker ve tekli pompalar için hızlı teknik destek ve WhatsApp teklif alın.',
+        'Endüstriyel bulaşık makinesi dozaj pompası montajı, bakımı ve onarımı. Seko, Ataker ve tekli pompalar için hızlı teknik destek ve WhatsApp teklif alın.',
         'https://dozatech.com.tr/assets/images/montaj_pompa_setleri.webp',
     ),
     'rehber_dozaj_ayari.html': (
@@ -227,7 +227,7 @@ PAGE_BREADCRUMBS = {
         ('Ana Sayfa', '/'),
         ('Ürünler', '/urunler'),
         ('Dozaj Pompaları', '/urunler/dozaj-pompalari'),
-        ('Atiker APM 0300', PAGE_ROUTES['urun_atiker_apm_0300.html']),
+        ('Ataker APM 0300', PAGE_ROUTES['urun_atiker_apm_0300.html']),
     ],
     'urun_kirec_sokucu.html': [
         ('Ana Sayfa', '/'),

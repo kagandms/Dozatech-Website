@@ -65,6 +65,16 @@
       "permanent": true
     },
     {
+      "source": "/urunler/atiker-apm-0300-deterjan-parlatici-pompasi",
+      "destination": "/urunler/ataker-apm-0300-deterjan-parlatici-pompasi",
+      "permanent": true
+    },
+    {
+      "source": "/urunler/atiker-apm-0300-deterjan-parlatici-pompasi/",
+      "destination": "/urunler/ataker-apm-0300-deterjan-parlatici-pompasi",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
@@ -116,7 +126,7 @@
     },
     {
       "source": "/urun_atiker_apm_0300.html",
-      "destination": "/urunler/atiker-apm-0300-deterjan-parlatici-pompasi",
+      "destination": "/urunler/ataker-apm-0300-deterjan-parlatici-pompasi",
       "permanent": true
     },
     {
@@ -175,8 +185,8 @@
       "permanent": true
     },
     {
-      "source": "/urunler/atiker-apm-0300-deterjan-parlatici-pompasi/",
-      "destination": "/urunler/atiker-apm-0300-deterjan-parlatici-pompasi",
+      "source": "/urunler/ataker-apm-0300-deterjan-parlatici-pompasi/",
+      "destination": "/urunler/ataker-apm-0300-deterjan-parlatici-pompasi",
       "permanent": true
     },
     {
@@ -268,7 +278,7 @@
       "destination": "/urun_seko_pr4.html"
     },
     {
-      "source": "/urunler/atiker-apm-0300-deterjan-parlatici-pompasi",
+      "source": "/urunler/ataker-apm-0300-deterjan-parlatici-pompasi",
       "destination": "/urun_atiker_apm_0300.html"
     },
     {
