@@ -21,7 +21,7 @@ Sitede aşağıdaki ana bölümler yer almaktadır:
 - **Ana Sayfa (index.html):** Genel tanıtım, hizmetler ve öne çıkan özellikler.
 - **Ürünler (urunler.html):** Tüm ürün kategorilerinin genel görünümü.
   - **Bulaşık Makineleri:** Electrolux, Öztiryakiler ve Giyotin tip makineler.
-  - **Dozaj Pompaları:** Atiker uyumlu, Dualdose ve Tekli pompalar.
+  - **Dozaj Pompaları:** Ataker uyumlu, Dualdose ve Tekli pompalar.
   - **Kimyasallar:** Deterjan, Parlatıcı, Kireç ve Yağ çözücüler.
 
 ## 🚀 Teknolojiler
